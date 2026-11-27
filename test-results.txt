@@ -1,0 +1,32 @@
+MouseLock verification · 2026-11-27T20:03:40.2186622+08:00
+Microsoft Windows 10.0.26300; .NET 10.0.15; X64
+PASS Default Ctrl+Alt+L / held Ctrl is valid
+PASS Reject duplicate and overlapping keyed shortcuts
+PASS Reject empty, modifier-only toggle, bare letters, Shift-only letters and invalid key codes
+PASS Reject OS-reserved Win, F12, Alt+F4, Alt+Space, Ctrl+Alt+Delete
+PASS Allow modifier-only bypass and function key toggle
+PASS Either Ctrl side; releasing one side while other is held keeps bypass
+PASS Keyed bypass allows extra keys and ends on release of any required component
+PASS Atomic settings round-trip, update, malformed/null/invalid settings fallback
+PASS Negative coordinates and full monitor bounds are preserved
+PASS Bypass releases immediately and relocks destination monitor without snap-back
+PASS Toggle while bypass held stays free until release
+PASS Layout resizing updates same device; removed display falls back to cursor monitor
+PASS Layout refresh during bypass does not reclip early
+PASS Session/recording suspension releases and resumes lock; disposal releases
+PASS Repair unexpected clipping reset while locked
+Actual monitor bounds: \\.\DISPLAY1 (0,0)–(3840,2160); \\.\DISPLAY2 (0,-1440)–(2560,0)
+PASS Windows RegisterHotKey conflict is detected and previous registration survives
+PASS Failed settings save rolls back newly reserved hotkeys
+PASS Global Ctrl+Alt+L toggles; keyboard repeat does not toggle twice
+PASS Native ClipCursor confines cursor to monitor bounds
+PASS Low-level Ctrl transitions release and restore ClipCursor before fallback timer
+PASS Right Ctrl and simultaneous left/right Ctrl work
+PASS Real cross-monitor movement while Ctrl held; release locks destination
+PASS Shortcut changes apply immediately; keyed bypass works and persists
+PASS GUI records toggle chord and modifier-only bypass, applies and saves
+PASS Session and power suspension messages stay independent during resume
+PASS Controller disposal while locked releases native clipping
+PASS No controller errors during native tests
+SKIP Physical monitor unplug/rearrange, mixed-DPI hardware, sleep/resume, UAC/secure desktop and elevated/fullscreen apps require manual hardware tests
+RESULT: 27 passed; 0 failed; 1 skipped
